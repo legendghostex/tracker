@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171614">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Трекер">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Личный офлайн-календарь отметок. Данные хранятся только на устройстве.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Трекер</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <button class="date-heading" id="dateHeading" type="button" aria-label="Сегодняшняя дата. Удерживайте для резервной копии">
+        <span id="todayDate">30 декабря, среда</span>
+      </button>
+      <p class="streak-line" id="lastMarks" hidden></p>
+    </header>
+
+    <section class="calendar-section" aria-label="Календарь">
+      <div class="month-nav">
+        <button class="nav-arrow" id="prevMonth" aria-label="Предыдущий месяц" type="button">‹</button>
+        <h1 id="monthTitle"></h1>
+        <button class="nav-arrow" id="nextMonth" aria-label="Следующий месяц" type="button">›</button>
+      </div>
+      <div class="today-row"><button id="todayButton" class="today-button" type="button" hidden>Сегодня</button></div>
+      <div class="weekdays" aria-hidden="true">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid" aria-label="Дни месяца"></div>
+    </section>
+
+    <section class="stats" aria-label="Итоги месяца">
+      <div class="stat"><strong id="beerCount">0</strong><span>Пиво</span></div>
+      <div class="stat"><strong id="hashCount">0</strong><span>Гашиш</span></div>
+      <div class="stat"><strong id="bothCount">0</strong><span>Оба</span></div>
+      <div class="stat"><strong id="cleanCount">0</strong><span>Чистых</span></div>
+    </section>
+
+    <section class="streak-card" aria-label="Серия чистых дней">
+      <div><span class="streak-label">Чистая серия</span><strong id="currentStreak">0 дней</strong></div>
+      <div><span class="streak-label">Рекорд</span><strong id="bestStreak">0 дней</strong></div>
+    </section>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+  <section class="day-sheet" id="daySheet" role="dialog" aria-modal="true" aria-labelledby="sheetDate">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="sheetDate">Дата</h2>
+      <button id="closeSheet" class="close-button" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="substance-tabs">
+      <button type="button" class="substance beer" id="beerToggle" aria-pressed="false">Пиво</button>
+      <button type="button" class="substance hash" id="hashToggle" aria-pressed="false">Гашиш</button>
+    </div>
+    <div class="state-section" id="stateSection" hidden>
+      <div class="field-label">Состояние</div>
+      <div class="state-options" id="stateOptions">
+        <button type="button" data-state="1">Лёгкое</button>
+        <button type="button" data-state="2">Среднее</button>
+        <button type="button" data-state="3">Мясо</button>
+        <button type="button" data-state="4">2007в</button>
+      </div>
+    </div>
+    <label class="note-label" for="noteInput">Заметка</label>
+    <textarea id="noteInput" rows="3" placeholder="Что-нибудь важное…" enterkeyhint="done"></textarea>
+    <p class="sheet-hint" id="sheetHint">Изменения сохраняются автоматически</p>
+  </section>
+
+  <div class="backup-menu" id="backupMenu" role="dialog" aria-label="Резервная копия">
+    <button id="exportButton" type="button">Экспорт JSON</button>
+    <button id="importButton" type="button">Импорт JSON</button>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+    <button id="cancelBackup" type="button">Закрыть</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
